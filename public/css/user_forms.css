@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik Puddles');
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-family: cursive;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 40px;
+    color: #140358;
+    background: radial-gradient(circle at top left, #38bdf8, #510f93);
+}
+
+header {
+    width: 100%;
+    max-width: 1650px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+h1{
+    font-family: 'Rubik Puddles';
+    -webkit-text-stroke: 1px #140358;
+}
+
+.btn-back {
+    text-decoration: none;
+    background-color: rgb(220, 225, 66);
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn-back:hover {
+    transition: 0.2s;
+    background-color: #140358;
+    color: rgb(220, 225, 66);
+    padding: 14px 26px;
+}
+
+main {
+    width: 75%;
+    max-width: 600px;
+    margin-top: 75px;
+}
+
+.form-box {
+    border: 1.5px solid #e3f7fc83;
+    background-color:rgba(187, 203, 206, 0.542);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    padding: 0 30px 25px;
+    padding-top: 14px;
+
+}
+
+.avatar-upload {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background-color: #cedee2;
+    border: 2px solid #e3f7fc83;
+    align-self: center;
+    margin-top: -80px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.avatar-upload:hover {
+    transition: 0.2s;
+    background-color: #6c79ce;
+}
+
+.avatar-upload input[type="file"] {
+    display: none;
+}
+
+.plus-icon {
+    font-size: 48px;
+    color: rgb(2, 12, 103);
+    line-height: 1;
+    user-select: none;
+}
+
+#avatar-preview {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.form-box > label:not(.avatar-upload) {
+    margin-bottom: 6px;
+    color: #140358;
+
+}
+
+.form-box input[type="text"],
+.form-box input[type="email"],
+.form-box input[type="tel"],
+.form-box input[type="password"] {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    font-size: 16px;
+    margin-bottom: 14px;
+    border-radius: 5px;
+    background-color: #ebfbff;
+    transition: 0.2s;
+}
+
+.form-box input[type="text"]:hover,
+.form-box input[type="email"]:hover,
+.form-box input[type="tel"]:hover,
+.form-box input[type="password"]:hover{
+    width: 101%;
+    height: 45px;
+    transition: 0.2s;
+}
+
+.form-box input[type="text"]:focus, 
+.form-box input[type="email"]:focus,
+.form-box input[type="tel"]:focus,
+.form-box input[type="password"]:focus{
+    outline: none;
+    box-shadow: 0 0 10px rgba(3, 41, 117, 0.6);
+}
+
+.form-box button {
+    margin-top: 8px;
+    height: 46px;
+    border-radius: 6px;
+    background-color: rgb(220, 225, 66);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #140358;
+    transition: 0.2s;
+}
+
+.form-box button:hover {
+    transition: 0.2s;
+    background-color: #140358;
+    color: rgb(220, 225, 66);
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 15px;
+    color: rgb(220, 225, 66);
+}
+
+.auth-link a {
+    color: #140358;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 15px;
+    }
+
+    main {
+        width: 92%;
+        margin-top: 60px;
+    }
+
+    .form-box {
+        padding: 0 18px 20px;
+    }
+
+    .avatar-upload {
+        width: 110px;
+        height: 110px;
+        margin-top: -55px;
+    }
+
+    .plus-icon {
+        font-size: 38px;
+    }
+}
