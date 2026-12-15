@@ -11,20 +11,20 @@
 <body>
     <header>
         <h1>ВОДОВОРОТ</h1>
-        <a href="#" class="btn-back">НАЗАД</a>
+        <a href="{{route('index')}}" class="btn-back">НАЗАД</a>
     </header>
     <main>
         <div class="block_user">
             <video autoplay muted loop playsinline poster="{{asset('img/poster.jpg')}}">
                 <source src="{{asset('video/fish.mp4')}}" type="video/mp4">
             </video>
-            <div class="avatar"></div>
+            <img src="{{asset('storage/' . auth()->user()->avatar)}}" class="avatar">
             <div class="user">
                 <div class="user_inf">
-                    <strong>НИК</strong>
-                    <p>почта</p>
+                    <strong>{{auth()->user()->name}}</strong>
+                    <p>{{auth()->user()->email}}</p>
                 </div>
-                <a href="">Редактировать</a>
+                <a href="{{route('edit')}}">Редактировать</a>
             </div>
         </div>
         <h3>Мои видео</h3>
@@ -175,9 +175,10 @@
             <button type="button" class="slider-btn next"
                 onclick="this.previousElementSibling.scrollBy({left: 300, behavior: 'smooth'})">&#10095;</button>
         </div>
-        <div class="logout-wrapper">
-            <a class="logout" href="#">Выйти</a>
-        </div>
+        <form action="{{route('logout')}}" method="POST" class="logout-wrapper">
+            @csrf
+            <button type="submit" class="logout">Выйти</button>
+        </form>
     </main>
 </body>
 

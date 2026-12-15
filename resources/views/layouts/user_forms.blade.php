@@ -11,7 +11,7 @@
 <body>
     <header>
         <h1>ВОДОВОРОТ</h1>
-        <a href="#" class="btn-back">НАЗАД</a>
+        <a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('index') }}" class="btn-back">НАЗАД</a>
     </header>
     <main>
         @yield('form_content')

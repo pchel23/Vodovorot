@@ -134,12 +134,21 @@ main {
     transition: 0.2s;
 }
 
-.form-box input[type="text"]:focus, 
+.form-box input[type="text"]:focus,
 .form-box input[type="email"]:focus,
 .form-box input[type="tel"]:focus,
 .form-box input[type="password"]:focus{
     outline: none;
     box-shadow: 0 0 10px rgba(3, 41, 117, 0.6);
+}
+
+.error-input{
+    border: 1.5px solid rgb(220, 74, 74);
+}
+.error-message{
+    color: rgb(220, 74, 74);
+    font-size: 14px;
+    padding-bottom: 1%;
 }
 
 .form-box button {

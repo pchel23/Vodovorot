@@ -404,6 +404,8 @@ h3 {
     padding: 10px 28px;
     border-radius: 6px;
     transition: 0.2s;
+    color: #140358;
+    cursor: pointer;
 }
 
 .logout:hover {

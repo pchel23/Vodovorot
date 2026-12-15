@@ -9,13 +9,22 @@
 </head>
 
 <body>
-    <a href="#" class="profile">
+    @auth
+    <a href="{{route("profile")}}" class="profile">
+    @endauth
+    @guest
+    <a href="{{route("authorization")}}" class="profile">
+    @endguest
         <div>
+            @if(auth()->check() && auth()->user()->avatar)
+                <img src="{{asset('storage/' . auth()->user()->avatar)}}" alt="Аватар">
+            @else
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="7" r="4"></circle>
                 <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8H4z"></path>
             </svg>
+            @endif
         </div>
     </a>
     <header>

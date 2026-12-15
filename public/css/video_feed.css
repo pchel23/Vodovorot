@@ -29,6 +29,12 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
+}
+
+.profile div img{
+    width: 100%;
+    height: 100%;
 }
 
 .profile div:hover{
