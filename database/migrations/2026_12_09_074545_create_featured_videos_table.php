@@ -17,8 +17,8 @@ return new class extends Migration
     {
         Schema::create('featured_videos', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Playlist::class)->constrained();
-            $table->foreignIdFor(Video::class)->constrained();
+            $table->foreignIdFor(Playlist::class)->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(Video::class)->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }

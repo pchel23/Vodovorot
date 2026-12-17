@@ -36,83 +36,28 @@
                 </select>
             </div>
             <div class="list_video">
-                <a class="link_add" href="#">
+                <a class="link_add" href="{{route('form_video_add')}}">
                     <div class="add_video">
                         <p>+</p>
                     </div>
                 </a>
-                <div class="video_block">
-                    <div class="video"></div>
-                    <div class="video_inf">
-                        <strong>Название название Название название Название название Название название Название
-                            название Название название Название название</strong>
-                        <div class="ctrl-btn">
-                            <a class="btn edit" href="#">Ред</a>
-                            <a class="btn delit" href="#">Удал</a>
-                            <p>статус дата</p>
+                @foreach ($videos as $video)
+                    <div class="video_block">
+                        <img src="{{asset('storage/' . $video->cover)}}" class="video">
+                        <div class="video_inf">
+                            <strong>{{$video->video_name}}</strong>
+                            <div class="ctrl-btn">
+                                <a class="btn edit" href="{{route('form_video_edit', $video->id)}}">Ред</a>
+                                <form action="{{ route('video_delete', $video) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn delit">Удал</button>
+                                </form>
+                                <p>{{$video->status_name}} {{date('d.m.Y', strtotime($video->created_at))}}</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="video_block">
-                    <div class="video"></div>
-                    <div class="video_inf">
-                        <strong>Название название Название название Название название Название название Название
-                            название Название название Название название</strong>
-                        <div class="ctrl-btn">
-                            <a class="btn edit" href="#">Ред</a>
-                            <a class="btn delit" href="#">Удал</a>
-                            <p>статус дата</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="video_block">
-                    <div class="video"></div>
-                    <div class="video_inf">
-                        <strong>Название название Название название Название название Название название Название
-                            название Название название Название название</strong>
-                        <div class="ctrl-btn">
-                            <a class="btn edit" href="#">Ред</a>
-                            <a class="btn delit" href="#">Удал</a>
-                            <p>статус дата</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="video_block">
-                    <div class="video"></div>
-                    <div class="video_inf">
-                        <strong>Название название Название название Название название Название название Название
-                            название Название название Название название</strong>
-                        <div class="ctrl-btn">
-                            <a class="btn edit" href="#">Ред</a>
-                            <a class="btn delit" href="#">Удал</a>
-                            <p>статус дата</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="video_block">
-                    <div class="video"></div>
-                    <div class="video_inf">
-                        <strong>Название название Название название Название название Название название Название
-                            название Название название Название название</strong>
-                        <div class="ctrl-btn">
-                            <a class="btn edit" href="#">Ред</a>
-                            <a class="btn delit" href="#">Удал</a>
-                            <p>статус дата</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="video_block">
-                    <div class="video"></div>
-                    <div class="video_inf">
-                        <strong>Название название Название название Название название Название название Название
-                            название Название название Название название</strong>
-                        <div class="ctrl-btn">
-                            <a class="btn edit" href="#">Ред</a>
-                            <a class="btn delit" href="#">Удал</a>
-                            <p>статус дата</p>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
             <button type="button" class="btn-more">Ещё</button>
         </div>

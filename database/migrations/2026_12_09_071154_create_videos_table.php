@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Hashtag;
 use App\Models\Status;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
@@ -20,11 +19,10 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(User::class)->constrained();
             $table->foreignIdFor(Status::class)->constrained();
-            $table->foreignIdFor(Hashtag::class)->constrained();
+            $table->string("video");
+            $table->string("cover");
             $table->string("video_name", 200);
             $table->string("video_description", 500)->nullable();
-            $table->integer("like")->default(0);
-            $table->integer("dislike")->default(0);
             $table->timestamps();
         });
     }

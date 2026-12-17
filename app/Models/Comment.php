@@ -12,7 +12,7 @@ class Comment extends Model
         "video_id",
         "user_id",
         "comment_description",
-        "like",
+        "comment_id",
         "edited",
     ];
 }

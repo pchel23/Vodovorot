@@ -1,7 +1,7 @@
 @extends('layouts.user_forms')
 @section('title', 'Редактирование профиля')
 @section('form_content')
-    <form class="form-box" action="{{ route('edit_user') }}", method="POST" и enctype="multipart/form-data">
+    <form class="form-box" action="{{ route('edit_user') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <label class="avatar-upload" title="Загрузить фото">
             <input type="file" name="avatar" accept="image/*" onchange="previewAvatar(this)">

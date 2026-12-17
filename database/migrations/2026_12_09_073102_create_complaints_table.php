@@ -18,9 +18,9 @@ return new class extends Migration
     {
         Schema::create('complaints', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Video::class)->constrained();
-            $table->foreignIdFor(User::class)->constrained();
-            $table->foreignIdFor(Violation::class)->constrained();
+            $table->foreignIdFor(Video::class)->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(Violation::class)->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }
