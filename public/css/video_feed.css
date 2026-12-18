@@ -14,6 +14,7 @@ body{
     padding-bottom: 40px;
     color: #140358;
     background: radial-gradient(circle at top left, #38bdf8, #510f93);
+    min-height: 100vh;
 }
 
 .profile div{
@@ -98,6 +99,8 @@ main{
     overflow: hidden;
     border-radius: 8px;
     cursor: pointer;
+    color: #140358;
+    text-decoration: none;
 }
 
 .video_block:hover{
@@ -106,8 +109,12 @@ main{
 
 .video{
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 9;
-    background-color: #140358;;
+    background-color: #140358;
+    object-fit: cover;
+    width: 100%;
+    display: block;
 }
 
 .video_inf{
@@ -116,6 +123,7 @@ main{
     background-color: rgb(240, 241, 220);
     display: flex;
     flex-direction: column;
+    flex-grow: 1;
     justify-content: space-between;
     gap: 8px;
     padding: 10px;
@@ -130,6 +138,7 @@ main{
     -webkit-box-orient: vertical;
     overflow: hidden;
     line-height: 1.3;
+    word-break: break-word;
 }
 
 .video_inf p{

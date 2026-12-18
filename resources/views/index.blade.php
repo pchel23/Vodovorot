@@ -33,119 +33,17 @@
     </header>
 
     <main>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong>НАЗВАНИЕ НАЗВАНИЕ НАЗВАНИЕ НАЗВАНИЕ НАЗВАНИЕ НАЗВАНИЕНАЗВАНИЕ НАЗВАНИЕ НАЗВАНИЕ НАЗВАНИЕ
-                    НАЗВАНИЕ НАЗВАНИЕ НАЗВАНИЕ НАЗВАНИЕ НАЗВАНИЕ</strong>
-                <p>дата</p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
-        <div class="video_block">
-            <div class="video"></div>
-            <div class="video_inf">
-                <strong></strong>
-                <p></p>
-            </div>
-        </div>
+        @foreach($videos as $video)
+            <a href="{{ route('video',[$video->video_name, $video->id]) }}" class="video_block">
+                <div class="video">
+                    <img class="video" src="{{ asset('storage/' . $video->cover) }}" alt="Обложка видео">
+                </div>
+                <div class="video_inf">
+                    <strong>{{ $video->video_name }}</strong>
+                    <p>{{ date('d.m.Y', strtotime($video->created_at)) }}</p>
+                </div>
+            </a>
+        @endforeach
     </main>
 </body>
 

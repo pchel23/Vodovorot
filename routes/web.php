@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\VideoController;
+use App\Http\Controllers\VideoReactionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [Controller::class, 'index'])->name('index');
@@ -23,6 +25,12 @@ Route::post('/form_edit_video/{video}/edit', [VideoController::class, 'video_edi
 Route::get('/form_edit_video/{video}', [VideoController::class, 'form_video_edit'])->name('form_video_edit');
 
 Route::delete('/delete_video/{video}', [VideoController::class, 'destroy'])->name('video_delete');
+
+Route::post('/videos/{video}/react', [VideoReactionController::class, 'toggle'])->name('videos.react')->middleware('auth');
+
+Route::post('/videos/{video}/comments', [CommentController::class, 'store'])->name('comments.store')->middleware('auth');
+
+Route::get('/watch/{name}/{video}', [VideoController::class, 'video'])->whereNumber('video')->name('video');
 
 
 

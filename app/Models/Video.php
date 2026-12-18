@@ -18,6 +18,26 @@ class Video extends Model
         "cover",
     ];
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function likes()
+    {
+        return $this->hasMany(VideoLike::class);
+    }
+
+    public function dislikes()
+    {
+        return $this->hasMany(VideoDislike::class);
+    }
+
     protected static function booted(): void
     {
         static::deleting(function (Video $video) {
