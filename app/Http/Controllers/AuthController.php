@@ -127,7 +127,12 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->route('index');
+
+            if(Auth::user()->role_id == 1){
+                return redirect()->route('index');
+            }else{
+                return redirect()->route('blocked.video');
+            }
         }
 
         return back()->withErrors([

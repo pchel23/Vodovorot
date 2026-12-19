@@ -16,7 +16,6 @@ return new class extends Migration
         Schema::create('violations', function (Blueprint $table) {
             $table->id();
             $table->string("violation_name");
-            $table->string("violation_description", 500)->nullable();
             $table->timestamps();
         });
     }

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Профиль</title>
     <link rel="stylesheet" href="{{asset('css/profile.css')}}">
+    <script src="{{ asset('js/modal.js') }}" defer></script>
 </head>
 
 <body>
@@ -43,17 +44,23 @@
                 </a>
                 @foreach ($videos as $video)
                     <div class="video_block">
-                        <img src="{{asset('storage/' . $video->cover)}}" class="video">
+                        <a href="{{ route('video', [\Illuminate\Support\Str::slug($video->video_name) ?: 'video', $video->id]) }}">
+                            <img src="{{ asset('storage/' . $video->cover) }}" class="video">
+                        </a>
+
                         <div class="video_inf">
-                            <strong>{{$video->video_name}}</strong>
+                            <a href="{{ route('video', [\Illuminate\Support\Str::slug($video->video_name) ?: 'video', $video->id]) }}" style="text-decoration: none; color: inherit;">
+                                <strong>{{ $video->video_name }}</strong>
+                            </a>
+
                             <div class="ctrl-btn">
-                                <a class="btn edit" href="{{route('form_video_edit', $video->id)}}">Ред</a>
+                                <a class="btn edit" href="{{ route('form_video_edit', $video->id) }}">Ред</a>
                                 <form action="{{ route('video_delete', $video) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn delit">Удал</button>
                                 </form>
-                                <p>{{$video->status_name}} {{date('d.m.Y', strtotime($video->created_at))}}</p>
+                                <p>{{ $video->status_name }} {{ date('d.m.Y', strtotime($video->created_at)) }}</p>
                             </div>
                         </div>
                     </div>
@@ -66,56 +73,28 @@
             <button type="button" class="slider-btn prev"
                 onclick="this.nextElementSibling.scrollBy({left: -300, behavior: 'smooth'})">&#10094;</button>
             <div class="playlist_track">
-                <div class="video_block">
-                    <div class="playlist_inf">
-                        <strong>Название плейлиста</strong>
-                        <p>12 видео</p>
-                        <div class="ctrl-btn">
-                            <a class="btn edit" href="#">Ред</a>
-                            <a class="btn delit" href="#">Удал</a>
+                @foreach($playlists as $playlist)
+                    <div class="video_block">
+                        <div class="playlist_inf">
+                            <a href="{{ route('playlist.show', [\Illuminate\Support\Str::slug($playlist->playlist_name) ?: 'playlist', $playlist->id]) }}" style="text-decoration: none; color: inherit;">
+                                <strong>{{ $playlist->playlist_name }}</strong>
+                                <p>{{ $playlist->videos_count }} видео</p>
+                            </a>
+
+                            <div class="ctrl-btn">
+                                <button type="button" class="btn edit" data-id="{{ $playlist->id }}"
+                                data-name="{{ $playlist->playlist_name }}"
+                                onclick="openEditModal(this)">Ред</button>
+
+                                <form action="{{ route('playlists.destroy', $playlist->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Удалить плейлист «{{ $playlist->playlist_name }}»?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn delit">Удал</button>
+                                </form>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="video_block">
-                    <div class="playlist_inf">
-                        <strong>Название плейлиста</strong>
-                        <p>12 видео</p>
-                        <div class="ctrl-btn">
-                            <a class="btn edit" href="#">Ред</a>
-                            <a class="btn delit" href="#">Удал</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="video_block">
-                    <div class="playlist_inf">
-                        <strong>Название плейлиста</strong>
-                        <p>12 видео</p>
-                        <div class="ctrl-btn">
-                            <a class="btn edit" href="#">Ред</a>
-                            <a class="btn delit" href="#">Удал</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="video_block">
-                    <div class="playlist_inf">
-                        <strong>Название плейлиста</strong>
-                        <p>12 видео</p>
-                        <div class="ctrl-btn">
-                            <a class="btn edit" href="#">Ред</a>
-                            <a class="btn delit" href="#">Удал</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="video_block">
-                    <div class="playlist_inf">
-                        <strong>Название плейлиста</strong>
-                        <p>12 видео</p>
-                        <div class="ctrl-btn">
-                            <a class="btn edit" href="#">Ред</a>
-                            <a class="btn delit" href="#">Удал</a>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
             <button type="button" class="slider-btn next"
                 onclick="this.previousElementSibling.scrollBy({left: 300, behavior: 'smooth'})">&#10095;</button>
@@ -125,6 +104,22 @@
             <button type="submit" class="logout">Выйти</button>
         </form>
     </main>
+
+    <div id="editPlaylistModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <h3>Редактировать плейлист</h3>
+            <form id="editPlaylistForm" method="POST">
+                @csrf
+                @method('PUT')
+
+                <input type="text" name="playlist_name" id="editPlaylistInput" required>
+                <div>
+                    <button type="button" class="btn-delit" onclick="closeEditModal()">Отмена</button>
+                    <button type="submit" class="btn save">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 
 </html>

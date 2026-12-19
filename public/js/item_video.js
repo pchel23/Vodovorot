@@ -100,47 +100,66 @@ document.addEventListener('DOMContentLoaded', () => {
     commentsList.onclick = (e) => {
         if (e.target.classList.contains('reply-btn')) {
             const btn = e.target;
-            const commentCard = btn.parentElement.parentElement;
-            const repliesBox = commentCard.querySelector('.replies');
-
+            const repliesBox = btn.closest('.comment').nextElementSibling;
             openModal(btn.dataset.commentId, btn.dataset.userName, repliesBox);
         }
     };
 
-    form.onsubmit = async (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        const response = await fetch(form.action, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json' },
-            body: new FormData(form)
-        });
+        const formData = new FormData(form);
+        const csrfToken = formData.get('_token');
 
-        if (!response.ok) {
-            alert('Не удалось отправить комментарий');
-            return;
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: formData
+            });
+
+            if (!response.ok) {
+                const err = await response.json().catch(() => ({}));
+                console.error('Ошибка сервера:', err);
+                alert(err.message || 'Не удалось отправить комментарий');
+                return;
+            }
+
+            const data = await response.json();
+            console.log('Ответ от сервера:', data);
+
+            const newComment = template.content.cloneNode(true);
+            newComment.querySelector('.avatar').src = data.user_avatar;
+            newComment.querySelector('strong').textContent = data.user_name;
+            newComment.querySelector('.comment').prepend(data.comment_description + ' ');
+            newComment.querySelector('.comment-date').textContent = data.created_at;
+
+            if (targetRepliesBox) {
+                newComment.querySelector('.reply-btn')?.remove();
+                newComment.querySelector('.replies')?.remove();
+                targetRepliesBox.append(newComment);
+            } else {
+                const replyBtn = newComment.querySelector('.reply-btn');
+                replyBtn.dataset.commentId = data.id;
+                replyBtn.dataset.userName = data.user_name;
+
+                const repliesDiv = newComment.querySelector('.replies');
+                if (repliesDiv) repliesDiv.id = 'replies-' + data.id;
+
+                commentsList.prepend(newComment);
+            }
+
+            if (commentsCount) {
+                commentsCount.textContent = Number(commentsCount.textContent) + 1;
+            }
+
+            closeModal();
+        } catch (error) {
+            console.error('Ошибка JS при выводе комментария:', error);
         }
-
-        const data = await response.json();
-        const newComment = template.content.cloneNode(true);
-        newComment.querySelector('.avatar').src = data.user_avatar;
-        newComment.querySelector('strong').textContent = data.user_name;
-        newComment.querySelector('.comment-text').textContent = data.comment_description;
-        newComment.querySelector('.comment-date').textContent = data.created_at;
-
-        if (targetRepliesBox) {
-            newComment.querySelector('.reply-btn').remove();
-            newComment.querySelector('.replies').remove();
-            targetRepliesBox.append(newComment);
-        } else {
-            const replyBtn = newComment.querySelector('.reply-btn');
-            replyBtn.dataset.commentId = data.id;
-            replyBtn.dataset.userName = data.user_name;
-            commentsList.prepend(newComment);
-        }
-
-        commentsCount.textContent = Number(commentsCount.textContent) + 1;
-        closeModal();
-    };
+    });
 });
 

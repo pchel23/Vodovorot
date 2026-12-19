@@ -13,4 +13,9 @@ class Complaint extends Model
         "user_id",
         "violation_id",
     ];
+
+    public function violation()
+    {
+        return $this->belongsTo(Violation::class, 'violation_id');
+    }
 }

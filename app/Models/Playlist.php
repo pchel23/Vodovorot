@@ -12,4 +12,9 @@ class Playlist extends Model
         "user_id",
         "playlist_name",
     ];
+
+    public function videos()
+    {
+        return $this->belongsToMany(Video::class, 'featured_videos');
+    }
 }

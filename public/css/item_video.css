@@ -250,7 +250,7 @@ main {
     padding: 0 20px;
 }
 
-.comments_inf button, .comments_add button {
+.comments_inf button, .comments_add button, #create-playlist-form button {
     padding: 8px 16px;
     background-color: rgb(66, 225, 92);
     border-radius: 5px;
@@ -259,7 +259,7 @@ main {
     transition: 0.2s;
 }
 
-.comments_inf button:hover, .comments_add button:hover {
+.comments_inf button:hover, .comments_add button:hover, #create-playlist-form button:hover {
     transition: 0.2s;
     background-color: #140358;
     color: rgb(66, 225, 92);
@@ -316,6 +316,143 @@ main {
     background-color: rgb(215, 225, 228);
     border: 1px solid rgb(177, 185, 188);
     resize: none;
+}
+
+.violation-modal {
+    background-color: rgb(240, 241, 220);
+    border-radius: 5px;
+    border: 1.5px solid #e3f7fc83;
+    width: 520px;
+    max-width: 90%;
+    padding: 20px;
+}
+
+.violation-modal h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.violation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.violation-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 0;
+}
+
+.violation-item input[type="radio"] {
+    display: none;
+}
+
+.violation-item .custom-check {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background-color: rgb(215, 225, 228);
+    border: 1px solid rgb(177, 185, 188);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.violation-item input[type="radio"]:checked + .custom-check {
+    background-color: rgb(66, 225, 92);
+    border-color: rgb(66, 225, 92);
+}
+
+.violation-item input[type="radio"]:checked + .custom-check::after {
+    content: "✓";
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.violation-modal button[type="submit"] {
+    padding: 8px 16px;
+    background-color: rgb(220, 38, 38);
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.violation-modal button[type="submit"]:hover {
+    transition: 0.2s;
+    background-color: #140358;
+    color: rgb(220, 38, 38);
+    padding: 12px 22px;
+}
+
+.playlist-modal {
+    background-color: rgb(240, 241, 220);
+    border-radius: 5px;
+    border: 1.5px solid #e3f7fc83;
+    width: 460px;
+    max-width: 90%;
+    padding: 20px;
+}
+
+.playlist-modal h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.playlist-modal hr{
+    margin: 14px 0;
+    border: 0;
+    border-top: 1px solid rgb(177, 185, 188);
+}
+
+.playlist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.playlist-item-btn {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 5px;
+    background-color: rgb(215, 225, 228);
+    border: 1px solid rgb(177, 185, 188);
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.15s;
+}
+
+.playlist-item-btn:hover {
+    background-color: rgb(195, 209, 213);
+}
+
+#create-playlist-form {
+    display: flex;
+    gap: 8px;
+}
+
+#create-playlist-form input[type="text"] {
+    flex-grow: 1;
+    padding: 8px 10px;
+    border-radius: 5px;
+    background-color: rgb(215, 225, 228);
+    border: 1px solid rgb(177, 185, 188);
+}
+
+#create-playlist-form button {
+    padding: 8px 16px;
+    cursor: pointer;
 }
 
 h3 {

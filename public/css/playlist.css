@@ -110,10 +110,14 @@ main {
   box-shadow: 0 0 15px #eaf3d0;
 }
 
-.video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: #140358;
+.video{
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background-color: #140358;
+    object-fit: cover;
+    width: 100%;
+    display: block;
 }
 
 .video_inf {
@@ -162,6 +166,7 @@ main {
   background-color: rgb(220, 74, 74);
   color: white;
   transition: 0.2s;
+  cursor: pointer;
 }
 
 .delit:hover {

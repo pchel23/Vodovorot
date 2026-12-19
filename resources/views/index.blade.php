@@ -34,7 +34,7 @@
 
     <main>
         @foreach($videos as $video)
-            <a href="{{ route('video',[$video->video_name, $video->id]) }}" class="video_block">
+            <a href="{{ route('video', [\Illuminate\Support\Str::slug($video->video_name) ?: 'video', $video->id]) }}" class="video_block">
                 <div class="video">
                     <img class="video" src="{{ asset('storage/' . $video->cover) }}" alt="Обложка видео">
                 </div>

@@ -38,6 +38,11 @@ class Video extends Model
         return $this->hasMany(VideoDislike::class);
     }
 
+    public function complaints()
+    {
+        return $this->hasMany(Complaint::class, 'video_id');
+    }
+
     protected static function booted(): void
     {
         static::deleting(function (Video $video) {

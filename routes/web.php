@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\PlaylistController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\VideoReactionController;
 use Illuminate\Support\Facades\Route;
@@ -26,11 +28,21 @@ Route::get('/form_edit_video/{video}', [VideoController::class, 'form_video_edit
 
 Route::delete('/delete_video/{video}', [VideoController::class, 'destroy'])->name('video_delete');
 
+Route::post('/videos/{video}/report', [ComplaintController::class, 'report'])->name('videos.report')->middleware('auth');
+Route::post('/videos/{video}/playlist', [PlaylistController::class, 'addVideo'])->name('videos.playlist')->middleware('auth');
 Route::post('/videos/{video}/react', [VideoReactionController::class, 'toggle'])->name('videos.react')->middleware('auth');
-
 Route::post('/videos/{video}/comments', [CommentController::class, 'store'])->name('comments.store')->middleware('auth');
 
-Route::get('/watch/{name}/{video}', [VideoController::class, 'video'])->whereNumber('video')->name('video');
+Route::get('/playlist/{name}/{playlist}', [PlaylistController::class, 'show'])->whereNumber('playlist')->name('playlist.show')->middleware('auth');
+Route::put('/playlists/{playlist}', [PlaylistController::class, 'update'])->name('playlists.update');
+Route::delete('/playlists/{playlist}', [PlaylistController::class, 'destroy'])->name('playlists.destroy');
+
+Route::delete('/playlists/{playlist}/videos/{video}', [PlaylistController::class, 'removeVideo'])->name('playlists.videos.destroy');
+
+Route::get('/admin/blocked_video', [Controller::class, 'blocked_video'])->name('blocked.video');
+
+Route::get('/watch/{name}/{id}', [Controller::class, 'video'])->whereNumber('id')->name('video');
+
 
 
 

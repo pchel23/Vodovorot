@@ -29,6 +29,7 @@
         <a href="#" class="sidebar-link">На рассмотрении</a>
         <a href="#" class="sidebar-link">Заблокированные видео</a>
         <a href="#" class="sidebar-link">Популярность хештегов</a>
+        <form action="{{route('logout')}}" method="POST" class="sidebar-link">@csrf<button type="submit">Выйти</button></form>
     </aside>
 
     @yield('content')

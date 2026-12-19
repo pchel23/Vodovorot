@@ -29,25 +29,18 @@
                 </tr>
             </thead>
             <tbody>
+                @foreach($videos as $video)
                 <tr>
-                    <td data-label="Видео"><strong>НАЗВАНИЕ ВИДЕО НАЗВАНИЕ ВИДЕО</strong></td>
-                    <td data-label="Описание жалобы">Описание жалобы Описание жалобы Описание жалобы Описание жалобы
-                        Описание жалобы Описание жалобы Описание жалобы Описание жалобы Описание жалобы Описание жалобы
-                        Описание жалобы Описание жалобы Описание жалобы Описание жалобы Описание жалобы Описание жалобы
-                        Описание жалобы Описание жалобы Описание жалобы Описание жалобы Описание жалобы</td>
-                    <td data-label="Дата" class="date">дата</td>
+                    <td data-label="Видео"><strong>{{$video->video_name}}</strong></td>
+                    @foreach($video->complaints as $complaint)
+                    <td data-label="Описание жалобы">{{$complaint->violation->violation_name}}</td>
+                    <td data-label="Дата" class="date">{{date('d.m.Y', strtotime($complaint->created_at))}}</td>
+                    @endforeach
                     <td data-label="Действия">
                         <a href="#" class="btn">Посмотреть</a>
                     </td>
                 </tr>
-                <tr>
-                    <td data-label="Видео"><strong>НАЗВАНИЕ ВИДЕО НАЗВАНИЕ ВИДЕО</strong></td>
-                    <td data-label="Описание жалобы">Описание жалобы</td>
-                    <td data-label="Дата" class="date">дата</td>
-                    <td data-label="Действия">
-                        <a href="#" class="btn">Посмотреть</a>
-                    </td>
-                </tr>
+                @endforeach
             </tbody>
         </table>
     </main>
