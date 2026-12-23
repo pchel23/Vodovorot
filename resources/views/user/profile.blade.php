@@ -43,18 +43,21 @@
                     </div>
                 </a>
                 @foreach ($videos as $video)
-                    <div class="video_block">
-                        <a href="{{ route('video', [\Illuminate\Support\Str::slug($video->video_name) ?: 'video', $video->id]) }}">
-                            <img src="{{ asset('storage/' . $video->cover) }}" class="video">
-                        </a>
+                    <div class="video_block @if($video->status_id != 1) blocked @endif">
+                        @if ($video->status_id == 1)
+                            <a href="{{ route('video', [\Illuminate\Support\Str::slug($video->video_name) ?: 'video', $video->id]) }}">
+                                <img src="{{ asset('storage/' . $video->cover) }}" class="video" alt="">
+                            </a>
+                        @else
+                            <img src="{{ asset('storage/' . $video->cover) }}" class="video" alt="">
+                        @endif
 
                         <div class="video_inf">
-                            <a href="{{ route('video', [\Illuminate\Support\Str::slug($video->video_name) ?: 'video', $video->id]) }}" style="text-decoration: none; color: inherit;">
-                                <strong>{{ $video->video_name }}</strong>
-                            </a>
-
+                            <strong>{{ $video->video_name }}</strong>
                             <div class="ctrl-btn">
+                                @if($video->status_id != 4)
                                 <a class="btn edit" href="{{ route('form_video_edit', $video->id) }}">Ред</a>
+                                @endif
                                 <form action="{{ route('video_delete', $video) }}" method="POST">
                                     @csrf
                                     @method('DELETE')

@@ -161,6 +161,10 @@ class VideoController extends Controller
             $data['video'] = $request->file('video')->store('videos', 'public');
         }
 
+        if ($video->status_id == 2) {
+            $data['status_id'] = 3;
+        }
+
         $video->update($data);
 
         $text = $request->name_video . ' ' . $request->description;

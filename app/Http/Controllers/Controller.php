@@ -23,7 +23,8 @@ class Controller extends BaseController
     }
 
     public function blocked_video(){
-        $videos = Video::has('complaints')
+        $videos = Video::where('status_id', 1)
+            ->has('complaints')
             ->with('complaints.violation')
             ->get();
 

@@ -243,6 +243,10 @@ h3 {
     display: block;
 }
 
+.blocked{
+    opacity: 0.5;
+}
+
 .video_inf {
     width: 100%;
     min-height: 85px;

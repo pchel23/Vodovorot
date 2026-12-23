@@ -7,6 +7,7 @@
     <title>@yield('title')</title>
     <link rel="stylesheet" href="{{asset('css/admin.css')}}">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.5/dist/cdn.min.js"></script>
+    <script defer src="{{asset('js/modal_admin.js')}}"></script>
 </head>
 
 <body x-data="{ open: false }">
@@ -26,8 +27,8 @@
 
     <aside class="sidebar" :class="{ 'active': open }">
         <button type="button" class="close-btn" x-on:click="open = false">&times;</button>
-        <a href="#" class="sidebar-link">На рассмотрении</a>
-        <a href="#" class="sidebar-link">Заблокированные видео</a>
+        <a href="{{route('admin.for_consideration')}}" class="sidebar-link">На рассмотрении</a>
+        <a href="{{route('blocked.video')}}" class="sidebar-link">Заблокированные видео</a>
         <a href="#" class="sidebar-link">Популярность хештегов</a>
         <form action="{{route('logout')}}" method="POST" class="sidebar-link">@csrf<button type="submit">Выйти</button></form>
     </aside>

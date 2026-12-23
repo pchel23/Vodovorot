@@ -40,6 +40,12 @@ Route::delete('/playlists/{playlist}', [PlaylistController::class, 'destroy'])->
 Route::delete('/playlists/{playlist}/videos/{video}', [PlaylistController::class, 'removeVideo'])->name('playlists.videos.destroy');
 
 Route::get('/admin/blocked_video', [Controller::class, 'blocked_video'])->name('blocked.video');
+Route::patch('/admin/videos/{video}/delete', [ComplaintController::class, 'deleteVideo'])->name('admin.videos.delete');
+Route::patch('/admin/videos/{video}/block', [ComplaintController::class, 'blockVideo'])->name('admin.videos.block');
+Route::delete('/admin/videos/{video}/ignore', [ComplaintController::class, 'ignoreComplaints'])->name('admin.videos.ignore');
+
+Route::get('/admin/for-consideration', [ComplaintController::class, 'consideration'])->name('admin.for_consideration');
+Route::patch('/admin/videos/{video}/approve', [ComplaintController::class, 'approveVideo'])->name('admin.videos.approve');
 
 Route::get('/watch/{name}/{id}', [Controller::class, 'video'])->whereNumber('id')->name('video');
 
